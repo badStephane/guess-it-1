@@ -28,25 +28,27 @@ func main() {
 
 func Average(num []float64) float64 {
 	var sum float64
-	for _, number := range num {
-		sum += number
+	for _, val := range num {
+		sum += val
 	}
-	sampleCount := float64(len(num))
-	Aver := sum / sampleCount
-	return math.Round(Aver)
+	average := int(math.Round(sum / float64(len(num))))
+	return float64(average)
 }
 
 func Variance(num []float64, avg float64) float64 {
-	var sum float64
-	for _, i := range num {
-		sum += math.Pow(i-avg, 2)
+	var varianceSum float64
+	for _, val := range num {
+		varianceSum += math.Pow(val-float64(avg), 2)
 	}
-	sd := sum / float64(len(num))
-	return sd
+	variance := int(math.Round(varianceSum / float64(len(num))))
+	return float64(variance)
+
 }
 
 func Std(n []float64, avg float64) float64 {
-	return math.Sqrt(float64(Variance(n, avg)))
+	variance := Variance(n, avg)
+	standardDeviation := int(math.Round(math.Sqrt(float64(variance))))
+	return float64(standardDeviation)
 }
 
 func Answer(num []float64) {
