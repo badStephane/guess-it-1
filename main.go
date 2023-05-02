@@ -24,30 +24,29 @@ func main() {
 		k = append(k, float64(n))
 		Answer(k)
 	}
-
 }
 
 func Average(num []float64) float64 {
 	var sum float64
-	for _, val := range num {
-		sum += val
+	for _, number := range num {
+		sum += number
 	}
-	average := int(math.Round(sum / float64(len(num))))
-	return float64(average)
+	sampleCount := float64(len(num))
+	Aver := sum / sampleCount
+	return math.Round(Aver)
 }
 
 func Variance(num []float64, avg float64) float64 {
-	var varianceSum float64
-	for _, val := range num {
-		varianceSum += math.Pow(val-float64(avg), 2)
+	var sum float64
+	for _, i := range num {
+		sum += math.Pow(i-avg, 2)
 	}
-	variance := int(math.Round(varianceSum / float64(len(num))))
-	return float64(variance)
+	sd := sum / float64(len(num))
+	return sd
 }
 
 func Std(n []float64, avg float64) float64 {
-	std := int(math.Round(math.Sqrt(float64(Variance(n, avg)))))
-	return float64(std)
+	return math.Sqrt(float64(Variance(n, avg)))
 }
 
 func Answer(num []float64) {
